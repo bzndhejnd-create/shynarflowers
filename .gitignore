@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+florist-site/node_modules/
+
+# Build output
+dist/
+florist-site/dist/
+*.tsbuildinfo
+florist-site/*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+*.lnk
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Env
+.env
+.env.local
+.env.*.local
+florist-site/.env
+florist-site/.env.local
+florist-site/.env.*.local
