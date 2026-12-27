@@ -112,7 +112,7 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     name: 'Акционные розы Shynar (от 480 ₸/шт)',
     nameKz: 'Shynar науқандық раушандары (480 ₸/дана)',
     description:
-      'Свежие розы в стильном оформлении салона Shynar Flowers. Доступны красные, белые и розовые оттенки (от 11 до 101 розы).',
+      'Свежие розы в стильном оформлении салона Shynar Flowers. Доступны красные, белые и розовые оттенки (от 11 до 101 розы). Листайте фото!',
     descriptionKz:
       'Shynar Flowers фирмалық қаптамасындағы балғын раушандар. Қызыл, ақ және қызғылт түстерде (11-ден 101 раушанға дейін).',
     price: 5300,
@@ -126,40 +126,65 @@ export const CATALOG_ITEMS: BouquetItem[] = [
         labelKz: '11 раушан',
         price: 5300,
         image: '/images/bouquets/roses-promo-11.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/extra-roses-15.jpg',
+        ],
       },
       {
         label: '15 роз',
         labelKz: '15 раушан',
         price: 7300,
-        image: '/images/bouquets/roses-promo-11.jpg',
+        image: '/images/bouquets/extra-roses-15.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/roses-promo-11.jpg',
+        ],
       },
       {
         label: '25 роз',
         labelKz: '25 раушан',
         price: 12000,
         image: '/images/bouquets/roses-promo-25.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/ai-white-roses-macro.jpg',
+        ],
       },
       {
         label: '51 роза',
         labelKz: '51 раушан',
         price: 24480,
-        image: '/images/bouquets/roses-promo-51.jpg',
+        image: '/images/bouquets/extra-roses-51-pink.jpg',
+        gallery: [
+          '/images/bouquets/roses-promo-51.jpg',
+          '/images/bouquets/ai-crimson-macro.jpg',
+        ],
       },
       {
         label: '101 роза',
         labelKz: '101 раушан',
         price: 48480,
-        image: '/images/bouquets/roses-promo-101.jpg',
+        image: '/images/bouquets/extra-roses-101-red.jpg',
+        gallery: [
+          '/images/bouquets/roses-promo-101.jpg',
+          '/images/bouquets/ai-crimson-macro.jpg',
+        ],
       },
     ],
     image: '/images/bouquets/roses-promo-11.jpg',
+    gallery: [
+      '/images/bouquets/ai-crimson-macro.jpg',
+      '/images/bouquets/extra-roses-15.jpg',
+      '/images/bouquets/roses-promo-25.jpg',
+    ],
   },
   {
     id: 'dutch-meter-roses',
     name: 'Голландские метровые розы (100 см)',
     nameKz: 'Голландиялық метрлік раушандар (100 см)',
     description:
-      'Мега-акция Shynar Flowers: высокие королевские метровые розы с огромным бархатным бутоном. Доступно в Kaspi Red.',
+      'Мега-акция Shynar Flowers: высокие королевские метровые розы с огромным бархатным бутоном (бордовые, белые и микс). Доступно в Kaspi Red.',
     descriptionKz:
       'Shynar Flowers мега-науқаны: ірі барқыт қауызды ұзын метрлік раушандар. Kaspi Red арқылы бөліп төлеу бар.',
     price: 18500,
@@ -173,21 +198,38 @@ export const CATALOG_ITEMS: BouquetItem[] = [
         labelKz: '15 метрлік',
         price: 18500,
         image: '/images/bouquets/meter-dutch-15.jpg',
+        gallery: [
+          '/images/bouquets/extra-meter-white15.jpg',
+          '/images/bouquets/ai-crimson-macro.jpg',
+        ],
       },
       {
         label: '51 метровая',
         labelKz: '51 метрлік',
         price: 52000,
         image: '/images/bouquets/meter-dutch-51.jpg',
+        gallery: [
+          '/images/bouquets/extra-meter-mix51.jpg',
+          '/images/bouquets/ai-crimson-macro.jpg',
+        ],
       },
       {
         label: '101 метровая',
         labelKz: '101 метрлік',
         price: 102000,
         image: '/images/bouquets/meter-dutch-101.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/meter-dutch-51.jpg',
+        ],
       },
     ],
     image: '/images/bouquets/meter-dutch-15.jpg',
+    gallery: [
+      '/images/bouquets/extra-meter-white15.jpg',
+      '/images/bouquets/ai-crimson-macro.jpg',
+      '/images/bouquets/extra-meter-mix51.jpg',
+    ],
   },
   {
     id: 'premium-red-51-151',
@@ -208,21 +250,38 @@ export const CATALOG_ITEMS: BouquetItem[] = [
         labelKz: '51 раушан',
         price: 29000,
         image: '/images/bouquets/roses-promo-51.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/roses-grand-151.jpg',
+        ],
       },
       {
         label: '101 роза',
         labelKz: '101 раушан',
         price: 53000,
         image: '/images/bouquets/roses-promo-101.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/extra-roses-101-red.jpg',
+        ],
       },
       {
         label: '151 роза VIP',
         labelKz: '151 раушан VIP',
         price: 78500,
         image: '/images/bouquets/roses-grand-151.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/roses-promo-101.jpg',
+        ],
       },
     ],
     image: '/images/bouquets/roses-grand-151.jpg',
+    gallery: [
+      '/images/bouquets/ai-crimson-macro.jpg',
+      '/images/bouquets/roses-promo-101.jpg',
+      '/images/bouquets/roses-promo-51.jpg',
+    ],
   },
   {
     id: 'white-roses-101',
@@ -237,22 +296,63 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: '101 роза',
     allowAddons: true,
     image: '/images/bouquets/white-roses-101.jpg',
+    gallery: [
+      '/images/bouquets/ai-white-roses-macro.jpg',
+      '/images/bouquets/extra-white-roses-2.jpg',
+      '/images/bouquets/extra-meter-white15.jpg',
+    ],
   },
   {
     id: 'spray-roses-pink',
     name: 'Пышный букет малиновых кустовых роз',
     nameKz: 'Бұталы таңқурай түстес раушандар букеті',
     description:
-      'Объёмный монобукет свежих кустовых роз с множеством ярких бутонов на каждой ветке.',
+      'Объёмный монобукет свежих кустовых пионовидных роз с десятками ярких бутонов на веточках.',
     descriptionKz:
       'Әр бұтағында ондаған қауызы бар бұталы раушандардың пион тәрізді шоғы.',
-    price: 23500,
+    price: 14000,
     category: 'Розы и монобукеты',
     badge: 'Пышный объём',
     badgeKz: 'Көлемді букет',
-    sizeLabel: 'Размер L',
     allowAddons: true,
+    variants: [
+      {
+        label: 'Размер M',
+        labelKz: 'M өлшемі',
+        price: 14000,
+        image: '/images/bouquets/extra-spray-roses-2.jpg',
+        gallery: [
+          '/images/bouquets/ai-spray-peony-macro.jpg',
+          '/images/bouquets/spray-roses-pink.jpg',
+        ],
+      },
+      {
+        label: 'Размер L',
+        labelKz: 'L өлшемі',
+        price: 23500,
+        image: '/images/bouquets/spray-roses-pink.jpg',
+        gallery: [
+          '/images/bouquets/ai-spray-peony-macro.jpg',
+          '/images/bouquets/extra-spray-vip.jpg',
+        ],
+      },
+      {
+        label: 'Гранд VIP',
+        labelKz: 'Гранд VIP',
+        price: 66200,
+        image: '/images/bouquets/extra-spray-vip.jpg',
+        gallery: [
+          '/images/bouquets/ai-spray-peony-macro.jpg',
+          '/images/bouquets/spray-roses-pink.jpg',
+        ],
+      },
+    ],
     image: '/images/bouquets/spray-roses-pink.jpg',
+    gallery: [
+      '/images/bouquets/ai-spray-peony-macro.jpg',
+      '/images/bouquets/extra-spray-roses-2.jpg',
+      '/images/bouquets/extra-spray-vip.jpg',
+    ],
   },
 
   // ======================== КОМБО И АКЦИИ ========================
@@ -261,7 +361,7 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     name: 'Комбо «Букет роз + Бенто-торт»',
     nameKz: '«Раушан букеті + Бенто-торт» комбосы',
     description:
-      '«Комбо для самой милой»: стильный букет алых роз в крафтово-пудровой упаковке + нежный бенто-торт с сердечками и свечкой.',
+      '«Комбо для самой милой»: стильный букет роз + свежий авторский бенто-торт с сердечками и свечкой.',
     descriptionKz:
       'Алқызыл раушан букеті + майшамы бар нәзік бенто-торт жиынтығы.',
     price: 10300,
@@ -275,24 +375,38 @@ export const CATALOG_ITEMS: BouquetItem[] = [
         labelKz: 'Қызыл раушанмен',
         price: 10300,
         image: '/images/bouquets/combo-bento-red.jpg',
+        gallery: [
+          '/images/bouquets/ai-bento-roses-detail.jpg',
+          '/images/bouquets/extra-bento-girl.jpg',
+          '/images/bouquets/combo-bento-white.jpg',
+        ],
       },
       {
         label: 'С белыми хризантемами',
         labelKz: 'Ақ хризантемамен',
         price: 12400,
         image: '/images/bouquets/combo-bento-white.jpg',
+        gallery: [
+          '/images/bouquets/ai-bento-roses-detail.jpg',
+          '/images/bouquets/combo-bento-red.jpg',
+        ],
       },
     ],
     image: '/images/bouquets/combo-bento-red.jpg',
+    gallery: [
+      '/images/bouquets/ai-bento-roses-detail.jpg',
+      '/images/bouquets/extra-bento-girl.jpg',
+      '/images/bouquets/combo-bento-white.jpg',
+    ],
   },
   {
     id: 'combo-raffaello-ferrero',
-    name: 'Комбо «11 роз + Raffaello или Ferrero»',
-    nameKz: '«11 раушан + Raffaello немесе Ferrero» комбосы',
+    name: 'Комбо «11 роз + Raffaello / Ferrero / Merci»',
+    nameKz: '«11 раушан + Raffaello / Ferrero / Merci» комбосы',
     description:
-      'Готовый романтический подарок по супер-цене: букет из 11 свежих алых роз + любимые конфеты Raffaello или Ferrero Rocher.',
+      'Готовый романтический подарок по супер-цене: букет из 11 свежих алых роз + любимые конфеты на выбор.',
     descriptionKz:
-      '11 жас қызыл раушан букеті + Raffaello немесе Ferrero Rocher кәмпиттері.',
+      '11 жас қызыл раушан букеті + Raffaello, Ferrero Rocher немесе Merci кәмпиттері.',
     price: 8300,
     category: 'Комбо и акции',
     badge: 'Акция • Kaspi Red',
@@ -304,15 +418,38 @@ export const CATALOG_ITEMS: BouquetItem[] = [
         labelKz: '+ Raffaello',
         price: 8300,
         image: '/images/bouquets/combo-raffaello.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/combo-ferrero.jpg',
+        ],
       },
       {
         label: '+ Ferrero Rocher',
         labelKz: '+ Ferrero Rocher',
         price: 9300,
         image: '/images/bouquets/combo-ferrero.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/combo-raffaello.jpg',
+        ],
+      },
+      {
+        label: '+ Merci',
+        labelKz: '+ Merci',
+        price: 9300,
+        image: '/images/bouquets/extra-merci-choc.jpg',
+        gallery: [
+          '/images/bouquets/ai-crimson-macro.jpg',
+          '/images/bouquets/combo-raffaello.jpg',
+        ],
       },
     ],
     image: '/images/bouquets/combo-raffaello.jpg',
+    gallery: [
+      '/images/bouquets/combo-ferrero.jpg',
+      '/images/bouquets/extra-merci-choc.jpg',
+      '/images/bouquets/ai-crimson-macro.jpg',
+    ],
   },
   {
     id: 'combo-strawberry-choc',
@@ -329,6 +466,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: '11 роз + бокс',
     allowAddons: true,
     image: '/images/bouquets/combo-strawberry.jpg',
+    gallery: [
+      '/images/bouquets/ai-choco-strawberry-detail.jpg',
+      '/images/bouquets/ai-crimson-macro.jpg',
+    ],
   },
   {
     id: 'combo-dubai-chocolate',
@@ -345,6 +486,11 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: '11 роз + шоколад',
     allowAddons: true,
     image: '/images/bouquets/combo-dubai-choc.jpg',
+    gallery: [
+      '/images/bouquets/extra-dubai-hand.jpg',
+      '/images/bouquets/ai-choco-strawberry-detail.jpg',
+      '/images/bouquets/ai-crimson-macro.jpg',
+    ],
   },
   {
     id: 'combo-11-roses-bear',
@@ -361,6 +507,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: '11 роз + мишка',
     allowAddons: true,
     image: '/images/bouquets/combo-bear-11.jpg',
+    gallery: [
+      '/images/bouquets/ai-bear-lifestyle.jpg',
+      '/images/bouquets/ai-crimson-macro.jpg',
+    ],
   },
 
   // ======================== АВТОРСКИЕ БУКЕТЫ ========================
@@ -379,6 +529,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'Размер S',
     allowAddons: true,
     image: '/images/bouquets/author-hydrangea-duo.jpg',
+    gallery: [
+      '/images/bouquets/ai-hydrangea-macro.jpg',
+      '/images/bouquets/author-hydrangea-vip.jpg',
+    ],
   },
   {
     id: 'author-lilac-dream',
@@ -393,6 +547,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'Размер M',
     allowAddons: true,
     image: '/images/bouquets/author-lilac-10500.jpg',
+    gallery: [
+      '/images/bouquets/ai-hydrangea-macro.jpg',
+      '/images/bouquets/ai-white-roses-macro.jpg',
+    ],
   },
   {
     id: 'author-eucalyptus-blush',
@@ -409,6 +567,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'Размер M',
     allowAddons: true,
     image: '/images/bouquets/author-eucalyptus.jpg',
+    gallery: [
+      '/images/bouquets/extra-eucalyptus-2.jpg',
+      '/images/bouquets/ai-hydrangea-macro.jpg',
+    ],
   },
   {
     id: 'author-blue-sky',
@@ -425,6 +587,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'Размер L',
     allowAddons: true,
     image: '/images/bouquets/author-blue-sky.jpg',
+    gallery: [
+      '/images/bouquets/extra-blue-sky-2.jpg',
+      '/images/bouquets/ai-hydrangea-macro.jpg',
+    ],
   },
   {
     id: 'author-pastel-feathers',
@@ -439,6 +605,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'Размер L',
     allowAddons: true,
     image: '/images/bouquets/author-pastel-feathers.jpg',
+    gallery: [
+      '/images/bouquets/extra-feathers-2.jpg',
+      '/images/bouquets/ai-spray-peony-macro.jpg',
+    ],
   },
   {
     id: 'author-hydrangea-vip',
@@ -455,6 +625,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'Размер XXL',
     allowAddons: true,
     image: '/images/bouquets/author-hydrangea-vip.jpg',
+    gallery: [
+      '/images/bouquets/ai-hydrangea-macro.jpg',
+      '/images/bouquets/author-hydrangea-duo.jpg',
+    ],
   },
 
   // ======================== В КОРОБКАХ И КОРЗИНАХ ========================
@@ -473,6 +647,11 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: '51 роза',
     allowAddons: true,
     image: '/images/bouquets/basket-51-letter.jpg',
+    gallery: [
+      '/images/bouquets/extra-basket-letter-e.jpg',
+      '/images/bouquets/extra-basket-lights.jpg',
+      '/images/bouquets/ai-basket-heart-detail.jpg',
+    ],
   },
   {
     id: 'box-101-heart',
@@ -489,6 +668,11 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: '101 роза',
     allowAddons: true,
     image: '/images/bouquets/box-101-heart.jpg',
+    gallery: [
+      '/images/bouquets/extra-box-letter-a.jpg',
+      '/images/bouquets/ai-basket-heart-detail.jpg',
+      '/images/bouquets/ai-crimson-macro.jpg',
+    ],
   },
   {
     id: 'basket-vip-94k',
@@ -505,6 +689,10 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     sizeLabel: 'VIP Grand',
     allowAddons: true,
     image: '/images/bouquets/basket-vip-94k.jpg',
+    gallery: [
+      '/images/bouquets/ai-hydrangea-macro.jpg',
+      '/images/bouquets/ai-spray-peony-macro.jpg',
+    ],
   },
 
   // ======================== ШАРЫ И ПОДАРКИ ========================
@@ -522,11 +710,43 @@ export const CATALOG_ITEMS: BouquetItem[] = [
     badgeKz: '2 метрге дейін бар!',
     allowAddons: false,
     variants: [
-      { label: '1,0 метр', labelKz: '1,0 метр', price: 12000 },
-      { label: '1,4 метра', labelKz: '1,4 метр', price: 18500 },
-      { label: '2,0 метра VIP', labelKz: '2,0 метр VIP', price: 32000 },
+      {
+        label: '1,0 метр',
+        labelKz: '1,0 метр',
+        price: 12000,
+        image: '/images/bouquets/extra-bear-1m.jpg',
+        gallery: [
+          '/images/bouquets/ai-bear-lifestyle.jpg',
+          '/images/bouquets/giant-bear-140.jpg',
+        ],
+      },
+      {
+        label: '1,4 метра',
+        labelKz: '1,4 метр',
+        price: 18500,
+        image: '/images/bouquets/giant-bear-140.jpg',
+        gallery: [
+          '/images/bouquets/ai-bear-lifestyle.jpg',
+          '/images/bouquets/extra-bear-2m.jpg',
+        ],
+      },
+      {
+        label: '2,0 метра VIP',
+        labelKz: '2,0 метр VIP',
+        price: 32000,
+        image: '/images/bouquets/extra-bear-2m.jpg',
+        gallery: [
+          '/images/bouquets/ai-bear-lifestyle.jpg',
+          '/images/bouquets/giant-bear-140.jpg',
+        ],
+      },
     ],
     image: '/images/bouquets/giant-bear-140.jpg',
+    gallery: [
+      '/images/bouquets/ai-bear-lifestyle.jpg',
+      '/images/bouquets/extra-bear-1m.jpg',
+      '/images/bouquets/extra-bear-2m.jpg',
+    ],
   },
 ];
 

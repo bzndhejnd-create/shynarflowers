@@ -1,6 +1,19 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Plus, Minus, Search, Gift, Check, Sparkles, PartyPopper, Cake } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Plus,
+  Minus,
+  Search,
+  Gift,
+  Check,
+  Sparkles,
+  PartyPopper,
+  Cake,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  X,
+} from 'lucide-react';
 import {
   CATALOG_ADDONS,
   CATALOG_CATEGORIES,
@@ -24,6 +37,12 @@ interface CatalogSectionProps {
 
 type BudgetFilter = 'all' | 'under15' | '15to30' | 'vip30';
 
+interface LightboxState {
+  title: string;
+  slides: string[];
+  index: number;
+}
+
 const AddonIcon: React.FC<{ id: BouquetAddon['id'] }> = ({ id }) => {
   if (id === 'topper') return <Sparkles className="w-5 h-5" />;
   if (id === 'balloons') return <PartyPopper className="w-5 h-5" />;
@@ -31,11 +50,39 @@ const AddonIcon: React.FC<{ id: BouquetAddon['id'] }> = ({ id }) => {
   return <Gift className="w-5 h-5" />;
 };
 
-const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
+const buildUniqueSlides = (
+  primary: string,
+  variantGallery?: string[],
+  itemGallery?: string[]
+): string[] => {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const src of [
+    primary,
+    ...(variantGallery ?? []),
+    ...(itemGallery ?? []),
+  ]) {
+    if (src && !seen.has(src)) {
+      seen.add(src);
+      out.push(src);
+    }
+  }
+  return out;
+};
+
+const BouquetCard: React.FC<{
+  item: BouquetItem;
+  onOpenLightbox: (state: LightboxState) => void;
+}> = ({ item, onOpenLightbox }) => {
   const { addToCart, updateQuantity, getItemQuantity } = useCart();
   const { lang, t } = usePreferences();
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [selectedAddonIds, setSelectedAddonIds] = useState<BouquetAddon['id'][]>([]);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [slideDir, setSlideDir] = useState<1 | -1>(1);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchDeltaX = useRef<number>(0);
 
   const activeVariant: BouquetVariant | undefined = item.variants?.[selectedVariantIdx];
   const selectedAddons = CATALOG_ADDONS.filter((a) => selectedAddonIds.includes(a.id));
@@ -44,7 +91,58 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
   const basePrice = activeVariant?.price ?? item.price;
   const displayPrice = basePrice + addonsTotal;
   const canonicalSize = activeVariant?.label ?? item.sizeLabel;
-  const activeImage = activeVariant?.image ?? item.image;
+  const primaryImage = activeVariant?.image ?? item.image;
+
+  const slides = buildUniqueSlides(
+    primaryImage,
+    activeVariant?.gallery,
+    item.gallery
+  );
+
+  useEffect(() => {
+    setSlideIdx(0);
+  }, [selectedVariantIdx]);
+
+  const safeSlideIdx = slideIdx < slides.length ? slideIdx : 0;
+  const currentSlideImage = slides[safeSlideIdx] || primaryImage;
+
+  const goPrevSlide = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (slides.length <= 1) return;
+    setSlideDir(-1);
+    setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goNextSlide = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (slides.length <= 1) return;
+    setSlideDir(1);
+    setSlideIdx((prev) => (prev + 1) % slides.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchDeltaX.current = 0;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    touchDeltaX.current = e.touches[0].clientX - touchStartX.current;
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null) return;
+    const dx = touchDeltaX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) > 36 && slides.length > 1) {
+      if (dx < 0) {
+        goNextSlide();
+      } else {
+        goPrevSlide();
+      }
+    }
+  };
+
   const displaySize =
     lang === 'kz'
       ? activeVariant?.labelKz || activeVariant?.label || item.sizeLabel
@@ -71,17 +169,41 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
       transition={{ duration: 0.25 }}
       className="group bg-white dark:bg-[#1D1315] rounded-2xl overflow-hidden border border-[#1C1415]/8 dark:border-white/10 hover:border-[#9B1115]/45 dark:hover:border-[#F2C98A]/45 hover:shadow-lg transition-all flex flex-col"
     >
-      {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF7F5] dark:bg-[#120C0D]">
-        <img
-          src={activeImage}
-          alt={title}
-          loading="lazy"
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-        />
+      {/* Swipeable Multi-Photo Carousel */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onClick={() => {
+          if (Math.abs(touchDeltaX.current) < 10) {
+            onOpenLightbox({
+              title,
+              slides,
+              index: safeSlideIdx,
+            });
+          }
+        }}
+        className="relative aspect-[4/5] overflow-hidden bg-[#FAF7F5] dark:bg-[#120C0D] select-none cursor-zoom-in"
+      >
+        <AnimatePresence initial={false} custom={slideDir} mode="popLayout">
+          <motion.img
+            key={currentSlideImage}
+            src={currentSlideImage}
+            alt={`${title} — фото ${safeSlideIdx + 1}`}
+            loading="lazy"
+            custom={slideDir}
+            initial={{ opacity: 0.25, x: slideDir * 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -slideDir * 36 }}
+            transition={{ duration: 0.24, ease: 'easeOut' }}
+            className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+          />
+        </AnimatePresence>
+
+        {/* Top-Left Promo Badge */}
         {badgeText && (
           <span
-            className={`absolute top-3 left-3 text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm ${
+            className={`absolute top-3 left-3 z-10 text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm ${
               badgeText.includes('Акция') ||
               badgeText.includes('Науқан') ||
               badgeText.includes('Хит')
@@ -91,6 +213,64 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
           >
             {badgeText}
           </span>
+        )}
+
+        {/* Top-Right Photo Counter & Zoom Pill */}
+        {slides.length > 1 && (
+          <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-bold">
+            <span>
+              {safeSlideIdx + 1}/{slides.length}
+            </span>
+            <Expand className="w-3 h-3 opacity-80" />
+          </div>
+        )}
+
+        {/* Prev / Next Arrows */}
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={goPrevSlide}
+              aria-label={t('Предыдущее фото', 'Алдыңғы фото')}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-[#9B1115] text-white backdrop-blur-sm flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer shadow-md"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={goNextSlide}
+              aria-label={t('Следующее фото', 'Келесі фото')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-[#9B1115] text-white backdrop-blur-sm flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer shadow-md"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            {/* Bottom Pagination Dots */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md"
+            >
+              {slides.map((src, idx) => {
+                const activeDot = idx === safeSlideIdx;
+                return (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-label={`Фото ${idx + 1}`}
+                    onClick={() => {
+                      setSlideDir(idx > safeSlideIdx ? 1 : -1);
+                      setSlideIdx(idx);
+                    }}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      activeDot
+                        ? 'w-5 bg-[#F2C98A]'
+                        : 'w-1.5 bg-white/60 hover:bg-white'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </>
         )}
       </div>
 
@@ -138,7 +318,7 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
             </div>
           )}
 
-          {/* 1-Click Gift Add-ons (Topper, Balloons, Raffaello, Bento Cake) */}
+          {/* 1-Click Gift Add-ons */}
           {item.allowAddons !== false && (
             <div className="pt-0.5">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#1C1415]/45 dark:text-white/45 mb-1.5">
@@ -191,7 +371,7 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
               whileTap={{ scale: 0.96 }}
               onClick={() =>
                 addToCart(
-                  { ...item, image: activeImage },
+                  { ...item, image: primaryImage },
                   activeVariant,
                   selectedAddons
                 )
@@ -235,6 +415,34 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   const { lang, t } = usePreferences();
   const [searchQuery, setSearchQuery] = useState('');
   const [budget, setBudget] = useState<BudgetFilter>('all');
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const lbTouchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') {
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index + 1) % prev.slides.length }
+            : null
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightbox((prev) =>
+          prev
+            ? {
+                ...prev,
+                index: (prev.index - 1 + prev.slides.length) % prev.slides.length,
+              }
+            : null
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   const filteredItems = CATALOG_ITEMS.filter((item) => {
     const matchesCategory =
@@ -403,11 +611,156 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filteredItems.map((item) => (
-              <BouquetCard key={item.id} item={item} />
+              <BouquetCard
+                key={item.id}
+                item={item}
+                onOpenLightbox={setLightbox}
+              />
             ))}
           </div>
         )}
       </div>
+
+      {/* Fullscreen Swipeable Photo Lightbox */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightbox(null)}
+            onTouchStart={(e) => {
+              lbTouchStartX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (lbTouchStartX.current === null) return;
+              const dx = e.changedTouches[0].clientX - lbTouchStartX.current;
+              lbTouchStartX.current = null;
+              if (Math.abs(dx) > 40 && lightbox.slides.length > 1) {
+                setLightbox((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        index:
+                          dx < 0
+                            ? (prev.index + 1) % prev.slides.length
+                            : (prev.index - 1 + prev.slides.length) %
+                              prev.slides.length,
+                      }
+                    : null
+                );
+              }
+            }}
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 select-none"
+          >
+            {/* Top Bar */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl flex items-center justify-between text-white mb-3 px-1"
+            >
+              <div>
+                <p className="text-sm sm:text-base font-extrabold leading-tight">
+                  {lightbox.title}
+                </p>
+                <p className="text-xs text-white/65">
+                  {t('Фото', 'Фото')} {lightbox.index + 1} / {lightbox.slides.length}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Закрыть"
+                className="p-2 rounded-xl bg-white/12 hover:bg-white/25 text-white transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Center Image + Arrows */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg max-h-[75vh] flex items-center justify-center"
+            >
+              <img
+                key={lightbox.slides[lightbox.index]}
+                src={lightbox.slides[lightbox.index]}
+                alt={lightbox.title}
+                className="max-h-[74vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+              />
+
+              {lightbox.slides.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              index:
+                                (prev.index - 1 + prev.slides.length) %
+                                prev.slides.length,
+                            }
+                          : null
+                      )
+                    }
+                    aria-label="Предыдущее фото"
+                    className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-[#9B1115] text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              index: (prev.index + 1) % prev.slides.length,
+                            }
+                          : null
+                      )
+                    }
+                    aria-label="Следующее фото"
+                    className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-[#9B1115] text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Thumbnail Strip */}
+            {lightbox.slides.length > 1 && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="flex items-center gap-2 mt-4 overflow-x-auto max-w-full px-2 py-1"
+              >
+                {lightbox.slides.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() =>
+                      setLightbox((prev) => (prev ? { ...prev, index: idx } : null))
+                    }
+                    className={`w-13 h-15 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                      idx === lightbox.index
+                        ? 'border-[#F2C98A] scale-105'
+                        : 'border-transparent opacity-55 hover:opacity-90'
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

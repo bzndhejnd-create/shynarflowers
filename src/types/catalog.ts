@@ -10,6 +10,7 @@ export interface BouquetVariant {
   labelKz?: string;
   price: number;
   image?: string;
+  gallery?: string[];
 }
 
 export interface BouquetItem {
@@ -21,6 +22,7 @@ export interface BouquetItem {
   price: number;
   category: CatalogCategory;
   image: string;
+  gallery?: string[];
   sizeLabel?: string;
   variants?: BouquetVariant[];
   badge?: string;
