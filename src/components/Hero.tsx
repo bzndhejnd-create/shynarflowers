@@ -23,9 +23,9 @@ export const Hero: React.FC = () => {
         <div className="relative rounded-3xl overflow-hidden bg-[#5C080B] text-white min-h-[500px] sm:min-h-[560px] flex items-center shadow-xl border border-white/10">
           {/* Background Bouquet Photo */}
           <img
-            src="/images/bouquets/ai-crimson-macro.jpg"
+            src="/images/bouquets/hero-shynar.jpg"
             alt="SHYNAR FLOWERS Семей"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#4A0609]/95 via-[#7A0C10]/82 to-[#4A0609]/35" />
 
