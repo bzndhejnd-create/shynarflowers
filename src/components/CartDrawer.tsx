@@ -685,11 +685,12 @@ export const CartDrawer: React.FC = () => {
                     <label className="block text-xs uppercase tracking-wider text-[#1C1415]/60 dark:text-white/60 font-bold mb-1.5">
                       {t('Способ оплаты', 'Төлем тәсілі')}
                     </label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       {(
                         [
-                          { value: 'kaspi', label: t('Kaspi счёт/QR', 'Kaspi QR') },
-                          { value: 'card', label: t('Картой', 'Картамен') },
+                          { value: 'kaspi', label: t('Kaspi QR / Счёт', 'Kaspi QR') },
+                          { value: 'kaspi_red', label: 'Kaspi Red' },
+                          { value: 'card', label: t('Банк. картой', 'Картамен') },
                           { value: 'cash', label: t('Наличные', 'Қолма-қол') },
                         ] as { value: PaymentMethod; label: string }[]
                       ).map((opt) => {

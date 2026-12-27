@@ -44,6 +44,7 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
   const basePrice = activeVariant?.price ?? item.price;
   const displayPrice = basePrice + addonsTotal;
   const canonicalSize = activeVariant?.label ?? item.sizeLabel;
+  const activeImage = activeVariant?.image ?? item.image;
   const displaySize =
     lang === 'kz'
       ? activeVariant?.labelKz || activeVariant?.label || item.sizeLabel
@@ -71,12 +72,12 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
       className="group bg-white dark:bg-[#1D1315] rounded-2xl overflow-hidden border border-[#1C1415]/8 dark:border-white/10 hover:border-[#9B1115]/45 dark:hover:border-[#F2C98A]/45 hover:shadow-lg transition-all flex flex-col"
     >
       {/* Image */}
-      <div className="relative aspect-[4/4] overflow-hidden bg-[#FAF7F5] dark:bg-[#120C0D]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF7F5] dark:bg-[#120C0D]">
         <img
-          src={item.image}
+          src={activeImage}
           alt={title}
           loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
         />
         {badgeText && (
           <span
@@ -188,7 +189,13 @@ const BouquetCard: React.FC<{ item: BouquetItem }> = ({ item }) => {
           {qty === 0 ? (
             <motion.button
               whileTap={{ scale: 0.96 }}
-              onClick={() => addToCart(item, activeVariant, selectedAddons)}
+              onClick={() =>
+                addToCart(
+                  { ...item, image: activeImage },
+                  activeVariant,
+                  selectedAddons
+                )
+              }
               className="px-4 py-2.5 rounded-xl bg-[#9B1115] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:bg-[#7A0C10] transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4 text-[#F2C98A]" />

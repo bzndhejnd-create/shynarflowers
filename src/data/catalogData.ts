@@ -12,9 +12,9 @@ export const CATEGORY_KZ_MAP: Record<CatalogCategory | 'Все', string> = {
   Все: 'Барлығы',
   'Розы и монобукеты': 'Раушандар мен монобукеттер',
   'Авторские букеты': 'Авторлық букеттер',
-  'В коробках и корзинах': 'Қораптағы гүлдер',
+  'В коробках и корзинах': 'Қораптар мен себеттер',
   'Комбо и акции': 'Комбо және науқандар',
-  'Шары и подарки': 'Шарлар мен сыйлықтар',
+  'Шары и подарки': 'Ойыншықтар мен сыйлықтар',
 };
 
 export const CATALOG_ADDONS: BouquetAddon[] = [
@@ -36,11 +36,11 @@ export const CATALOG_ADDONS: BouquetAddon[] = [
   },
   {
     id: 'sweets',
-    name: 'Конфеты Raffaello',
-    nameKz: 'Raffaello кәмпиттері',
+    name: 'Raffaello / Ferrero',
+    nameKz: 'Raffaello / Ferrero',
     shortName: 'Raffaello',
     shortNameKz: 'Raffaello',
-    price: 2500,
+    price: 2800,
   },
   {
     id: 'bento',
@@ -48,7 +48,7 @@ export const CATALOG_ADDONS: BouquetAddon[] = [
     nameKz: 'Букетке бенто-торт',
     shortName: 'Бенто-торт',
     shortNameKz: 'Бенто-торт',
-    price: 4500,
+    price: 4800,
   },
 ];
 
@@ -106,333 +106,427 @@ export const SHYNAR_INSTAGRAM = 'https://www.instagram.com/shynar_flowers_semey/
 export const SHYNAR_INSTAGRAM_HANDLE = '@shynar_flowers_semey';
 
 export const CATALOG_ITEMS: BouquetItem[] = [
-  // РОЗЫ И МОНОБУКЕТЫ
+  // ======================== РОЗЫ И МОНОБУКЕТЫ ========================
   {
-    id: 'kenya-roses-promo',
-    name: 'Розы Кения (Акция от 480 ₸)',
-    nameKz: 'Кения раушандары (Науқан 480 ₸-ден)',
+    id: 'promo-roses-480',
+    name: 'Акционные розы Shynar (от 480 ₸/шт)',
+    nameKz: 'Shynar науқандық раушандары (480 ₸/дана)',
     description:
-      'Свежие аккуратные бутоны в стильной матовой упаковке с атласной лентой. Бесплатная открытка в комплекте.',
+      'Свежие розы в стильном оформлении салона Shynar Flowers. Доступны красные, белые и розовые оттенки (от 11 до 101 розы).',
     descriptionKz:
-      'Сәнді күңгірт қаптамадағы және атлас лентамен безендірілген жас раушандар. Тегін ашықхат қоса беріледі.',
-    price: 7200,
+      'Shynar Flowers фирмалық қаптамасындағы балғын раушандар. Қызыл, ақ және қызғылт түстерде (11-ден 101 раушанға дейін).',
+    price: 5300,
     category: 'Розы и монобукеты',
-    badge: 'Акция • 480 ₸/шт',
-    badgeKz: 'Науқан • 480 ₸/дана',
+    badge: 'Акция • от 480 ₸',
+    badgeKz: 'Науқан • 480 ₸-ден',
     allowAddons: true,
     variants: [
-      { label: '15 роз', labelKz: '15 раушан', price: 7200 },
-      { label: '25 роз', labelKz: '25 раушан', price: 12000 },
-      { label: '51 роза', labelKz: '51 раушан', price: 24480 },
-      { label: '101 роза', labelKz: '101 раушан', price: 48480 },
+      {
+        label: '11 роз',
+        labelKz: '11 раушан',
+        price: 5300,
+        image: '/images/bouquets/roses-promo-11.jpg',
+      },
+      {
+        label: '15 роз',
+        labelKz: '15 раушан',
+        price: 7300,
+        image: '/images/bouquets/roses-promo-11.jpg',
+      },
+      {
+        label: '25 роз',
+        labelKz: '25 раушан',
+        price: 12000,
+        image: '/images/bouquets/roses-promo-25.jpg',
+      },
+      {
+        label: '51 роза',
+        labelKz: '51 раушан',
+        price: 24480,
+        image: '/images/bouquets/roses-promo-51.jpg',
+      },
+      {
+        label: '101 роза',
+        labelKz: '101 раушан',
+        price: 48480,
+        image: '/images/bouquets/roses-promo-101.jpg',
+      },
     ],
-    image:
-      'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/roses-promo-11.jpg',
   },
   {
-    id: 'dutch-red-freedom',
-    name: 'Голландские алые розы Freedom',
-    nameKz: 'Голландиялық қызыл Freedom раушандары',
+    id: 'dutch-meter-roses',
+    name: 'Голландские метровые розы (100 см)',
+    nameKz: 'Голландиялық метрлік раушандар (100 см)',
     description:
-      'Крупный бархатный бутон премиум-класса (60–70 см) с глубоким бордово-алым оттенком Shynar Flowers.',
+      'Мега-акция Shynar Flowers: высокие королевские метровые розы с огромным бархатным бутоном. Доступно в Kaspi Red.',
     descriptionKz:
-      'Қанық алқызыл түсті ірі барқыт қауызды премиум раушандар (60–70 см).',
-    price: 13500,
+      'Shynar Flowers мега-науқаны: ірі барқыт қауызды ұзын метрлік раушандар. Kaspi Red арқылы бөліп төлеу бар.',
+    price: 18500,
     category: 'Розы и монобукеты',
-    badge: 'Бестселлер',
+    badge: 'Мега-акция • 1 метр',
+    badgeKz: 'Мега-науқан • 1 метр',
+    allowAddons: true,
+    variants: [
+      {
+        label: '15 метровых',
+        labelKz: '15 метрлік',
+        price: 18500,
+        image: '/images/bouquets/meter-dutch-15.jpg',
+      },
+      {
+        label: '51 метровая',
+        labelKz: '51 метрлік',
+        price: 52000,
+        image: '/images/bouquets/meter-dutch-51.jpg',
+      },
+      {
+        label: '101 метровая',
+        labelKz: '101 метрлік',
+        price: 102000,
+        image: '/images/bouquets/meter-dutch-101.jpg',
+      },
+    ],
+    image: '/images/bouquets/meter-dutch-15.jpg',
+  },
+  {
+    id: 'premium-red-51-151',
+    name: 'Премиум монобукет красных роз (51 / 101 / 151)',
+    nameKz: 'Қызыл раушандар премиум букеті (51 / 101 / 151)',
+    description:
+      'Впечатляющий объёмный букет отборных алых роз в белоснежной дизайнерской упаковке с атласными лентами.',
+    descriptionKz:
+      'Аппақ дизайнерлік қаптамадағы таңдаулы алқызыл раушандардың салтанатты шоғы.',
+    price: 29000,
+    category: 'Розы и монобукеты',
+    badge: 'Хит продаж',
     badgeKz: 'Хит сатылым',
     allowAddons: true,
     variants: [
-      { label: '15 роз', labelKz: '15 раушан', price: 13500 },
-      { label: '25 роз', labelKz: '25 раушан', price: 22000 },
-      { label: '51 роза', labelKz: '51 раушан', price: 43500 },
-      { label: '101 роза', labelKz: '101 раушан', price: 85000 },
+      {
+        label: '51 роза',
+        labelKz: '51 раушан',
+        price: 29000,
+        image: '/images/bouquets/roses-promo-51.jpg',
+      },
+      {
+        label: '101 роза',
+        labelKz: '101 раушан',
+        price: 53000,
+        image: '/images/bouquets/roses-promo-101.jpg',
+      },
+      {
+        label: '151 роза VIP',
+        labelKz: '151 раушан VIP',
+        price: 78500,
+        image: '/images/bouquets/roses-grand-151.jpg',
+      },
     ],
-    image:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/roses-grand-151.jpg',
   },
   {
-    id: 'white-avalanche-roses',
-    name: 'Белоснежные розы Avalanche',
-    nameKz: 'Аппақ Avalanche раушандары',
+    id: 'white-roses-101',
+    name: 'Белоснежный букет «101 белая роза»',
+    nameKz: '«101 ақ раушан» аппақ букеті',
     description:
-      'Воздушный монобукет из отборных белых роз для самых нежных признаний, свиданий и торжеств.',
+      'Нежнейшее облако из 101 свежей белой розы — безупречный подарок для предложения руки и сердца, свадьбы или юбилея.',
     descriptionKz:
-      'Ең нәзік сезімдер мен мерекелерге арналған таңдаулы ақ раушандар монобукеті.',
-    price: 13500,
+      '101 аппақ раушаннан жиналған нәзік бұлт — үйлену тойы мен ерекше сәттерге арналған сыйлық.',
+    price: 53000,
     category: 'Розы и монобукеты',
+    sizeLabel: '101 роза',
     allowAddons: true,
-    variants: [
-      { label: '15 роз', labelKz: '15 раушан', price: 13500 },
-      { label: '25 роз', labelKz: '25 раушан', price: 22000 },
-      { label: '51 роза', labelKz: '51 раушан', price: 43500 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/white-roses-101.jpg',
   },
   {
-    id: 'spray-peony-roses',
-    name: 'Кустовые пионовидные розы',
-    nameKz: 'Бұталы пион тәрізді раушандар',
+    id: 'spray-roses-pink',
+    name: 'Пышный букет малиновых кустовых роз',
+    nameKz: 'Бұталы таңқурай түстес раушандар букеті',
     description:
-      'Пышное облако нежно-розовых кустовых роз с множеством бутонов на каждой ветке.',
+      'Объёмный монобукет свежих кустовых роз с множеством ярких бутонов на каждой ветке.',
     descriptionKz:
-      'Әр бұтағында көптеген қауызы бар нәзік қызғылт бұталы раушандар шоғы.',
-    price: 14500,
+      'Әр бұтағында ондаған қауызы бар бұталы раушандардың пион тәрізді шоғы.',
+    price: 23500,
     category: 'Розы и монобукеты',
-    badge: 'Нежность',
-    badgeKz: 'Нәзіктік',
+    badge: 'Пышный объём',
+    badgeKz: 'Көлемді букет',
+    sizeLabel: 'Размер L',
     allowAddons: true,
-    variants: [
-      { label: '9 веток (S)', labelKz: '9 бұтақ (S)', price: 14500 },
-      { label: '15 веток (M)', labelKz: '15 бұтақ (M)', price: 22500 },
-      { label: '25 веток (L)', labelKz: '25 бұтақ (L)', price: 36000 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/spray-roses-pink.jpg',
   },
 
-  // АВТОРСКИЕ БУКЕТЫ
+  // ======================== КОМБО И АКЦИИ ========================
   {
-    id: 'author-hydrangea-cloud',
-    name: 'Авторский «Облако гортензий и эустомы»',
-    nameKz: '«Гортензия мен эустома бұлты» авторлық букеті',
+    id: 'combo-bento-red',
+    name: 'Комбо «Букет роз + Бенто-торт»',
+    nameKz: '«Раушан букеті + Бенто-торт» комбосы',
     description:
-      'Воздушная гортензия, трепетная эустома и эвкалипт в фирменной дизайнерской упаковке.',
+      '«Комбо для самой милой»: стильный букет алых роз в крафтово-пудровой упаковке + нежный бенто-торт с сердечками и свечкой.',
     descriptionKz:
-      'Дизайнерлік қаптамадағы үлпілдек гортензия, нәзік эустома және хош иісті эвкалипт.',
-    price: 16500,
-    category: 'Авторские букеты',
-    badge: 'Выбор флориста',
-    badgeKz: 'Флорист таңдауы',
+      'Алқызыл раушан букеті + майшамы бар нәзік бенто-торт жиынтығы.',
+    price: 10300,
+    category: 'Комбо и акции',
+    badge: 'Хит • 10 300 ₸',
+    badgeKz: 'Хит • 10 300 ₸',
     allowAddons: true,
     variants: [
-      { label: 'Размер M', labelKz: 'M өлшемі', price: 16500 },
-      { label: 'Размер L', labelKz: 'L өлшемі', price: 24000 },
-      { label: 'Размер XL', labelKz: 'XL өлшемі', price: 32000 },
+      {
+        label: 'С алыми розами',
+        labelKz: 'Қызыл раушанмен',
+        price: 10300,
+        image: '/images/bouquets/combo-bento-red.jpg',
+      },
+      {
+        label: 'С белыми хризантемами',
+        labelKz: 'Ақ хризантемамен',
+        price: 12400,
+        image: '/images/bouquets/combo-bento-white.jpg',
+      },
     ],
-    image:
-      'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/combo-bento-red.jpg',
   },
   {
-    id: 'author-peony-blush',
-    name: 'Букет «Пудровый комплимент»',
-    nameKz: '«Опа түстес комплимент» букеті',
+    id: 'combo-raffaello-ferrero',
+    name: 'Комбо «11 роз + Raffaello или Ferrero»',
+    nameKz: '«11 раушан + Raffaello немесе Ferrero» комбосы',
     description:
-      'Гармония французских роз, кустовых диантусов и веточек фисташки в пастельной гамме.',
+      'Готовый романтический подарок по супер-цене: букет из 11 свежих алых роз + любимые конфеты Raffaello или Ferrero Rocher.',
     descriptionKz:
-      'Француз раушандары, бұталы диантус пен пісте бұтақтарының пастельді үйлесімі.',
-    price: 14900,
-    category: 'Авторские букеты',
+      '11 жас қызыл раушан букеті + Raffaello немесе Ferrero Rocher кәмпиттері.',
+    price: 8300,
+    category: 'Комбо и акции',
+    badge: 'Акция • Kaspi Red',
+    badgeKz: 'Науқан • Kaspi Red',
     allowAddons: true,
     variants: [
-      { label: 'Размер S', labelKz: 'S өлшемі', price: 14900 },
-      { label: 'Размер M', labelKz: 'M өлшемі', price: 20900 },
-      { label: 'Размер L', labelKz: 'L өлшемі', price: 28900 },
+      {
+        label: '+ Raffaello',
+        labelKz: '+ Raffaello',
+        price: 8300,
+        image: '/images/bouquets/combo-raffaello.jpg',
+      },
+      {
+        label: '+ Ferrero Rocher',
+        labelKz: '+ Ferrero Rocher',
+        price: 9300,
+        image: '/images/bouquets/combo-ferrero.jpg',
+      },
     ],
-    image:
-      'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/combo-raffaello.jpg',
   },
   {
-    id: 'author-crimson-velvet',
-    name: 'Авторский «Шынар Бархат»',
-    nameKz: '«Шынар Барқыт» авторлық букеті',
+    id: 'combo-strawberry-choc',
+    name: 'Комбо «11 роз + Клубника в шоколаде»',
+    nameKz: '«11 раушан + Шоколадтағы құлпынай» комбосы',
     description:
-      'Фирменная композиция в винно-бордовых и кремовых тонах: эквадорские розы, альстромерия и скиммия.',
+      'Букет из 11 бархатных красных роз + подарочный набор свежей клубники в бельгийском молочном и белом шоколаде.',
     descriptionKz:
-      'Қою қызыл-күрең және кілегей реңктегі фирмалық композиция: эквадор раушаны мен альстромерия.',
-    price: 18500,
-    category: 'Авторские букеты',
-    badge: 'Фирменный стиль',
-    badgeKz: 'Фирмалық стиль',
+      '11 барқыт раушан букеті + бельгиялық шоколадтағы жас құлпынай жиынтығы.',
+    price: 12300,
+    category: 'Комбо и акции',
+    badge: 'Бестселлер',
+    badgeKz: 'Хит комбо',
+    sizeLabel: '11 роз + бокс',
     allowAddons: true,
-    variants: [
-      { label: 'Размер M', labelKz: 'M өлшемі', price: 18500 },
-      { label: 'Размер L', labelKz: 'L өлшемі', price: 26500 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/combo-strawberry.jpg',
   },
   {
-    id: 'author-chamomile-meadow',
-    name: 'Ромашковое настроение (Матрикария)',
-    nameKz: 'Түймедақ көңіл-күйі (Матрикария)',
+    id: 'combo-dubai-chocolate',
+    name: 'Комбо «11 роз + Дубайский шоколад»',
+    nameKz: '«11 раушан + Дубай шоколады» комбосы',
     description:
-      'Солнечное и тёплое облако нежных садовых ромашек матрикарии в крафтовом оформлении.',
+      'Трендовый набор: 11 свежих алых роз + подарочный бокс настоящего дубайского шоколада с хрустящей фисташковой начинкой.',
     descriptionKz:
-      'Крафт қаптамадағы нәзік бақша түймедақтарының шуақты шоғы.',
-    price: 11500,
-    category: 'Авторские букеты',
+      '11 алқызыл раушан + пісте салмасы бар нағыз Дубай шоколады жиынтығы.',
+    price: 12300,
+    category: 'Комбо и акции',
+    badge: 'Тренд • Kaspi Red',
+    badgeKz: 'Тренд • Kaspi Red',
+    sizeLabel: '11 роз + шоколад',
     allowAddons: true,
-    variants: [
-      { label: '15 веток', labelKz: '15 бұтақ', price: 11500 },
-      { label: '25 веток', labelKz: '25 бұтақ', price: 17500 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/combo-dubai-choc.jpg',
+  },
+  {
+    id: 'combo-11-roses-bear',
+    name: 'Комбо «11 роз + Плюшевый мишка Love»',
+    nameKz: '«11 раушан + Жұмсақ Love қонжығы» комбосы',
+    description:
+      'Нежный букет из 11 алых роз в фисташковом фоамиране + белый плюшевый мишка с сердечками.',
+    descriptionKz:
+      '11 алқызыл раушан букеті + жүрекшесі бар аппақ жұмсақ қонжық.',
+    price: 10300,
+    category: 'Комбо и акции',
+    badge: 'Kaspi Red',
+    badgeKz: 'Kaspi Red',
+    sizeLabel: '11 роз + мишка',
+    allowAddons: true,
+    image: '/images/bouquets/combo-bear-11.jpg',
   },
 
-  // В КОРОБКАХ И КОРЗИНАХ
+  // ======================== АВТОРСКИЕ БУКЕТЫ ========================
   {
-    id: 'hatbox-pastel-luxury',
-    name: 'Шляпная коробка «Нежность Семея»',
-    nameKz: '«Семей нәзіктігі» шляпа қорабы',
+    id: 'author-hydrangea-duo',
+    name: 'Нежный дуэт голубой и розовой гортензии',
+    nameKz: 'Көгілдір және қызғылт гортензия дуэті',
     description:
-      'Не требует вазы: цветы питаются от флористической губки и долго сохраняют первозданную свежесть.',
+      'Воздушный пастельный комплимент из двух крупных шапок свежей гортензии в розовом оформлении.',
     descriptionKz:
-      'Ваза қажет емес: гүлдер арнайы флористикалық губкада ұзақ уақыт балғындығын сақтайды.',
+      'Қызғылт қаптамадағы екі ірі гортензиядан жиналған нәзік комплимент-букет.',
+    price: 9000,
+    category: 'Авторские букеты',
+    badge: 'Супер-цена',
+    badgeKz: 'Тиімді баға',
+    sizeLabel: 'Размер S',
+    allowAddons: true,
+    image: '/images/bouquets/author-hydrangea-duo.jpg',
+  },
+  {
+    id: 'author-lilac-dream',
+    name: 'Букет «Сиреневое облако»',
+    nameKz: '«Күлгін бұлт» авторлық букеті',
+    description:
+      'Нежное сочетание лавандовых хризантем и кремовых французских роз в стильной сиреневой упаковке.',
+    descriptionKz:
+      'Лаванда түстес хризантемалар мен кілегей раушандардың нәзік үйлесімі.',
+    price: 10500,
+    category: 'Авторские букеты',
+    sizeLabel: 'Размер M',
+    allowAddons: true,
+    image: '/images/bouquets/author-lilac-10500.jpg',
+  },
+  {
+    id: 'author-eucalyptus-blush',
+    name: 'Авторский букет с эвкалиптом и французской розой',
+    nameKz: 'Эвкалипт пен француз раушаны қосылған букет',
+    description:
+      'Изысканная композиция из вывернутых розовых роз, белоснежных хризантем и ароматного эвкалипта.',
+    descriptionKz:
+      'Қызғылт француз раушандары, ақ хризантема және хош иісті эвкалипт композициясы.',
+    price: 14000,
+    category: 'Авторские букеты',
+    badge: 'Выбор гостей',
+    badgeKz: 'Қонақтар таңдауы',
+    sizeLabel: 'Размер M',
+    allowAddons: true,
+    image: '/images/bouquets/author-eucalyptus.jpg',
+  },
+  {
+    id: 'author-blue-sky',
+    name: 'Авторский букет «Небесная гортензия»',
+    nameKz: '«Аспан гортензиясы» авторлық букеті',
+    description:
+      'Пышные голубые гортензии, белоснежные хризантемы и нежно-розовые кустовые бутоны.',
+    descriptionKz:
+      'Үлпілдек көгілдір гортензия, аппақ хризантема және нәзік қызғылт раушандар.',
+    price: 16000,
+    category: 'Авторские букеты',
+    badge: 'Хит рубрики 10–20к',
+    badgeKz: '10–20к хиті',
+    sizeLabel: 'Размер L',
+    allowAddons: true,
+    image: '/images/bouquets/author-blue-sky.jpg',
+  },
+  {
+    id: 'author-pastel-feathers',
+    name: 'Букет «Пудровая нежность с перьями»',
+    nameKz: '«Қауырсынды опа нәзіктігі» букеті',
+    description:
+      'Воздушная авторская сборка из белых хризантем, кустовых диантусов и декоративных белоснежных перьев.',
+    descriptionKz:
+      'Ақ хризантема, бұталы диантус және сәндік ақ қауырсындардан жиналған ерекше букет.',
     price: 17500,
-    category: 'В коробках и корзинах',
-    badge: 'Не нужна ваза',
-    badgeKz: 'Ваза қажет емес',
+    category: 'Авторские букеты',
+    sizeLabel: 'Размер L',
     allowAddons: true,
-    variants: [
-      { label: 'Коробка M', labelKz: 'M қорабы', price: 17500 },
-      { label: 'Коробка L', labelKz: 'L қорабы', price: 24500 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/author-pastel-feathers.jpg',
   },
   {
-    id: 'box-strawberry-chocolate',
-    name: 'Бокс «Розы и клубника в шоколаде»',
-    nameKz: '«Раушандар мен шоколадтағы құлпынай» боксы',
+    id: 'author-hydrangea-vip',
+    name: 'Гранд-облако из 9 пышных гортензий',
+    nameKz: '9 ірі гортензиядан тұратын гранд-букет',
     description:
-      'Роскошная шкатулка-сердце из живых роз и свежей отборной клубники в бельгийском шоколаде.',
+      'Роскошный объёмный букет из голубых, пудрово-розовых и белоснежных голландских гортензий.',
     descriptionKz:
-      'Тірі раушандар мен бельгиялық шоколадпен көмкерілген жас құлпынайдан жиналған жүрек-қорап.',
-    price: 19900,
-    category: 'В коробках и корзинах',
-    badge: 'Вау-эффект',
-    badgeKz: 'Ерекше сыйлық',
+      'Көгілдір, қызғылт және аппақ голландиялық гортензиялардың сәнді шоғы.',
+    price: 46000,
+    category: 'Авторские букеты',
+    badge: 'VIP объём',
+    badgeKz: 'VIP көлем',
+    sizeLabel: 'Размер XXL',
     allowAddons: true,
-    sizeLabel: 'Box M',
-    image:
-      'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85',
-  },
-  {
-    id: 'royal-wicker-basket',
-    name: 'Плетёная корзина для мамы и юбилея',
-    nameKz: 'Анаға және мерейтойға арналған себет',
-    description:
-      'Торжественная плетёная корзина из роз, кустовых хризантем, эустомы и свежей зелени.',
-    descriptionKz:
-      'Раушан, хризантема, эустома және жасыл желектен өрілген салтанатты себет.',
-    price: 27900,
-    category: 'В коробках и корзинах',
-    allowAddons: true,
-    variants: [
-      { label: 'Корзина M', labelKz: 'M себеті', price: 27900 },
-      { label: 'Корзина VIP', labelKz: 'VIP себеті', price: 44900 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/author-hydrangea-vip.jpg',
   },
 
-  // КОМБО И АКЦИИ
+  // ======================== В КОРОБКАХ И КОРЗИНАХ ========================
   {
-    id: 'combo-bouquet-bento',
-    name: 'Комбо «Букет + Бенто-торт»',
-    nameKz: '«Букет + Бенто-торт» комбо-жиынтығы',
+    id: 'basket-51-letter',
+    name: 'Корзина из 51 розы с буквой или сердцем',
+    nameKz: 'Әріп немесе жүрек бейнеленген 51 раушан себеті',
     description:
-      'Главный хит Shynar Flowers: нежный сборный букет + свежий авторский бенто-торт со свечкой и ложечкой.',
+      '«Красота без слов»: плетёная белая корзина из 51 алой и белой розы с любой первой буквой имени получателя. Напишите нужную букву в тексте открытки!',
     descriptionKz:
-      'Shynar Flowers хиті: нәзік букет + майшам мен қасығы бар жаңа піскен авторлық бенто-торт.',
-    price: 10900,
-    category: 'Комбо и акции',
-    badge: 'Хит акции!',
-    badgeKz: 'Науқан хиті!',
+      'Алушы есімінің алғашқы әрпі немесе жүрек бейнеленген 51 қызыл және ақ раушан себеті.',
+    price: 31000,
+    category: 'В коробках и корзинах',
+    badge: 'Именная буква • Kaspi Red',
+    badgeKz: 'Есім әрпі • Kaspi Red',
+    sizeLabel: '51 роза',
     allowAddons: true,
-    variants: [
-      { label: 'Стандарт', labelKz: 'Стандарт', price: 10900 },
-      { label: 'Премиум (25 роз)', labelKz: 'Премиум (25 раушан)', price: 16900 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/basket-51-letter.jpg',
   },
   {
-    id: 'combo-25-raffaello-balloons',
-    name: 'Комбо «25 роз + Raffaello + 5 шаров»',
-    nameKz: '«25 раушан + Raffaello + 5 шар» комбосы',
+    id: 'box-101-heart',
+    name: 'Шляпная коробка «101 роза Сердце / Буква»',
+    nameKz: '«101 раушан Жүрек / Әріп» шляпа қорабы',
     description:
-      'Готовый праздник под ключ: букет из 25 свежих роз, коробка конфет Raffaello и фонтан из 5 гелиевых шаров.',
+      'Огромная премиальная шляпная коробка из 101 розы, выложенная в форме сердца или первой буквы имени любимой.',
     descriptionKz:
-      'Дайын мерекелік жиынтық: 25 раушан букеті, Raffaello кәмпиті және 5 гелий шары.',
-    price: 18900,
-    category: 'Комбо и акции',
-    badge: 'Выгода -15%',
-    badgeKz: 'Тиімді -15%',
-    allowAddons: false,
-    sizeLabel: 'Полный сет',
-    image:
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85',
+      'Жүрек немесе есім әрпі түрінде өрілген 101 раушаннан тұратын үлкен шляпа қорабы.',
+    price: 59000,
+    category: 'В коробках и корзинах',
+    badge: '101 роза • Kaspi Red',
+    badgeKz: '101 раушан • Kaspi Red',
+    sizeLabel: '101 роза',
+    allowAddons: true,
+    image: '/images/bouquets/box-101-heart.jpg',
   },
   {
-    id: 'combo-101-grand',
-    name: 'Гранд-букет «101 роза Люкс»',
-    nameKz: '«101 раушан Люкс» гранд-букеті',
+    id: 'basket-vip-94k',
+    name: 'Королевская VIP-коробка Shynar Flowers',
+    nameKz: 'Shynar Flowers корольдік VIP-композициясы',
     description:
-      'Впечатляющий букет из 101 свежей розы с бесплатной VIP-доставкой по г. Семей и открыткой в конверте.',
+      'Грандиозная композиция, создающая атмосферу торжества: гортензии всех пастельных оттенков, эквадорские и пионовидные розы.',
     descriptionKz:
-      'Семей қаласы бойынша тегін VIP-жеткізілімі және конверттегі ашықхаты бар 101 раушан букеті.',
-    price: 48480,
-    category: 'Комбо и акции',
-    badge: 'VIP подарок',
-    badgeKz: 'VIP сыйлық',
+      'Гортензиялар мен эквадорлық раушандардан жиналған ең салтанатты VIP-композиция.',
+    price: 94000,
+    category: 'В коробках и корзинах',
+    badge: 'Эксклюзив',
+    badgeKz: 'Эксклюзив',
+    sizeLabel: 'VIP Grand',
     allowAddons: true,
-    variants: [
-      { label: 'Кения 40 см', labelKz: 'Кения 40 см', price: 48480 },
-      { label: 'Голландия 60 см', labelKz: 'Голландия 60 см', price: 85000 },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=900&q=85',
+    image: '/images/bouquets/basket-vip-94k.jpg',
   },
 
-  // ШАРЫ И ПОДАРКИ
+  // ======================== ШАРЫ И ПОДАРКИ ========================
   {
-    id: 'helium-balloons-fountain',
-    name: 'Фонтан из 7 гелиевых шаров',
-    nameKz: '7 гелий шарынан тұратын фонтан',
+    id: 'giant-plush-bears',
+    name: 'Большой плюшевый мишка (от 1 м до 2 м)',
+    nameKz: 'Үлкен жұмсақ қонжық (1 м-ден 2 м-ге дейін)',
     description:
-      'Стойкие хромированные и пастельные шары с обработкой Hi-Float на грузике к вашему букету.',
+      'В наличии в салонах Shynar Flowers огромные мягкие мишки с бантом — идеальный сюрприз в паре с букетом роз.',
     descriptionKz:
-      'Букетке қосымша Hi-Float өңдеуі бар берік хромдалған және пастельді гелий шарлары.',
-    price: 5600,
+      'Shynar Flowers салондарында бар үлкен жұмсақ қонжықтар (1 м, 1.4 м, 2 м).',
+    price: 12000,
     category: 'Шары и подарки',
-    sizeLabel: '7 шт',
+    badge: 'В наличии до 2 м!',
+    badgeKz: '2 метрге дейін бар!',
     allowAddons: false,
-    image:
-      'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85',
-  },
-  {
-    id: 'plush-teddy-bear',
-    name: 'Плюшевый мишка Тедди (80 см)',
-    nameKz: 'Жұмсақ Тедди қонжығы (80 см)',
-    description:
-      'Мягкий пушистый медведь с бантом — идеальное дополнение к букету роз для любимой или ребёнка.',
-    descriptionKz:
-      'Бантигі бар жұмсақ қонжық — раушан букетіне керемет қосымша сыйлық.',
-    price: 9500,
-    category: 'Шары и подарки',
-    sizeLabel: '80 см',
-    allowAddons: false,
-    image:
-      'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=900&q=85',
-  },
-  {
-    id: 'bento-cake-gift',
-    name: 'Авторский Бенто-торт в боксе',
-    nameKz: 'Қораптағы авторлық Бенто-торт',
-    description:
-      'Нежный сливочно-ягодный бенто-торт (450 г) с индивидуальной надписью по вашему желанию.',
-    descriptionKz:
-      'Сіздің қалауыңыз бойынша жазуы бар нәзік кілегейлі-жидекті бенто-торт (450 г).',
-    price: 4900,
-    category: 'Шары и подарки',
-    sizeLabel: '450 г',
-    allowAddons: false,
-    image:
-      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85',
+    variants: [
+      { label: '1,0 метр', labelKz: '1,0 метр', price: 12000 },
+      { label: '1,4 метра', labelKz: '1,4 метр', price: 18500 },
+      { label: '2,0 метра VIP', labelKz: '2,0 метр VIP', price: 32000 },
+    ],
+    image: '/images/bouquets/giant-bear-140.jpg',
   },
 ];
 

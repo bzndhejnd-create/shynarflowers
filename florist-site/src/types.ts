@@ -1,5 +1,5 @@
 export type DeliveryMethod = 'delivery' | 'pickup';
-export type PaymentMethod = 'kaspi' | 'card' | 'cash';
+export type PaymentMethod = 'kaspi' | 'kaspi_red' | 'card' | 'cash';
 export type OrderStatus = 'new' | 'preparing' | 'ready' | 'completed' | 'cancelled';
 
 export interface OrderAddon {

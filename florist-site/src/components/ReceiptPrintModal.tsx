@@ -9,6 +9,7 @@ interface ReceiptPrintModalProps {
 
 const PAYMENT_NAMES: Record<PaymentMethod, string> = {
   kaspi: 'Kaspi QR / Счёт',
+  kaspi_red: 'Kaspi Red (рассрочка)',
   card: 'Банковская карта',
   cash: 'Наличные',
 };

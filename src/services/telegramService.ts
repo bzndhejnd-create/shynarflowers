@@ -16,6 +16,7 @@ export const getTelegramConfig = (): TelegramConfig => {
 
 const PAYMENT_LABELS: Record<PaymentMethod, string> = {
   kaspi: 'Kaspi QR / Удалённый счёт Kaspi',
+  kaspi_red: 'Kaspi Red (рассрочка)',
   card: 'Банковской картой',
   cash: 'Наличными курьеру / в салоне',
 };

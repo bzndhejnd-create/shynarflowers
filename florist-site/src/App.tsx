@@ -54,6 +54,7 @@ const SOUND_KEY = 'shynar_florist_sound_enabled_v1';
 
 const PAYMENT_BADGES: Record<PaymentMethod, string> = {
   kaspi: 'Kaspi QR / Счёт',
+  kaspi_red: 'Kaspi Red',
   card: 'Картой',
   cash: 'Наличные',
 };

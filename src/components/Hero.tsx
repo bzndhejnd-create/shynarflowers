@@ -23,7 +23,7 @@ export const Hero: React.FC = () => {
         <div className="relative rounded-3xl overflow-hidden bg-[#5C080B] text-white min-h-[500px] sm:min-h-[560px] flex items-center shadow-xl border border-white/10">
           {/* Background Bouquet Photo */}
           <img
-            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85"
+            src="/images/bouquets/hero-shynar.jpg"
             alt="SHYNAR FLOWERS Семей"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
           />
@@ -109,14 +109,14 @@ export const Hero: React.FC = () => {
                 </span>
                 <p className="text-lg font-extrabold mt-2 leading-tight">
                   {t(
-                    'Розы от 480 ₸ • Комбо от 10 900 ₸',
-                    'Раушан 480 ₸-ден • Комбо 10 900 ₸-ден'
+                    '11 роз — 5 300 ₸ • Комбо — от 8 300 ₸',
+                    '11 раушан — 5 300 ₸ • Комбо — 8 300 ₸-ден'
                   )}
                 </p>
                 <p className="text-xs font-semibold text-[#1C1415]/80 mt-0.5">
                   {t(
-                    'Бесплатная открытка к каждому заказу + скидка 5% на самовывоз',
-                    'Әр букетке тегін ашықхат + өзі алып кетуге 5% жеңілдік'
+                    'Доступна оплата Kaspi Red • Скидка 5% на самовывоз',
+                    'Kaspi Red бөліп төлеу бар • Өзі алып кетуге 5% жеңілдік'
                   )}
                 </p>
               </div>

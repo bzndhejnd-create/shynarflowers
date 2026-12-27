@@ -9,6 +9,7 @@ export interface BouquetVariant {
   label: string;
   labelKz?: string;
   price: number;
+  image?: string;
 }
 
 export interface BouquetItem {
@@ -51,7 +52,7 @@ export interface CartItem {
 }
 
 export type DeliveryMethod = 'delivery' | 'pickup';
-export type PaymentMethod = 'kaspi' | 'card' | 'cash';
+export type PaymentMethod = 'kaspi' | 'kaspi_red' | 'card' | 'cash';
 
 export interface OrderFormData {
   name: string;
