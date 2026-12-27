@@ -15,7 +15,7 @@ export const AboutSection: React.FC = () => {
         'Регулярные поставки голландских, эквадорских и кенийских роз, пионов и гортензий. К каждому букету прилагаем подкормку для долгой свежести.',
         'Голландия, Эквадор және Кения раушандарының, пиондар мен гортензиялардың тұрақты жеткізілімі.'
       ),
-      image: '/images/bouquets/meter-dutch-15.jpg',
+      image: '/images/bouquets/studio-11-crimson-roses.jpg',
     },
     {
       icon: Camera,
@@ -25,7 +25,7 @@ export const AboutSection: React.FC = () => {
         'Перед передачей курьеру флорист отправляет вам живое фото собранного букета и подписанной открытки — вы точно знаете, как выглядит ваш подарок.',
         'Курьерге берер алдында флорист жиналған букет пен жазылған ашықхаттың нақты фотосын WhatsApp-қа жібереді.'
       ),
-      image: '/images/bouquets/author-blue-sky.jpg',
+      image: '/images/bouquets/studio-combo-bento-red.jpg',
     },
     {
       icon: Truck,
@@ -35,7 +35,7 @@ export const AboutSection: React.FC = () => {
         'Принимаем Kaspi QR и рассрочку Kaspi Red. Доставим сюрпризом по номеру телефона получателя в любую точку Семея 24/7.',
         'Kaspi QR және Kaspi Red бөліп төлеу бар. Алушының телефон нөмірі арқылы Семей бойынша 24/7 тосынсый жеткіземіз.'
       ),
-      image: '/images/bouquets/basket-vip-94k.jpg',
+      image: '/images/bouquets/studio-hydrangea-duo.jpg',
     },
   ];
 
